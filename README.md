@@ -59,7 +59,7 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/DiCa2004/diane-portfolio.git
 cd diane-portfolio
 ```
 
