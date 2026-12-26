@@ -38,17 +38,17 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Laravel 13 | Backend framework |
-| PHP 8.4 | Server-side programming |
-| Vue 3 | Frontend framework |
-| Inertia.js | Backend and frontend integration |
-| Tailwind CSS | Interface styling |
-| FormKit | Project form components and validation |
-| PostgreSQL 17 | Main application database |
-| SQLite | Automated testing database |
-| Vite | Frontend build tool |
+| Technology    | Purpose                                |
+| ------------- | -------------------------------------- |
+| Laravel 13    | Backend framework                      |
+| PHP 8.4       | Server-side programming                |
+| Vue 3         | Frontend framework                     |
+| Inertia.js    | Backend and frontend integration       |
+| Tailwind CSS  | Interface styling                      |
+| FormKit       | Project form components and validation |
+| PostgreSQL 17 | Main application database              |
+| SQLite        | Automated testing database             |
+| Vite          | Frontend build tool                    |
 
 ## System Requirements
 

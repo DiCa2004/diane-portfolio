@@ -499,7 +499,6 @@ function technologyList(technologies: string | null): string[] {
                 </div>
             </section>
 
-
             <!-- 02. ABOUT -->
             <section
                 id="about"
