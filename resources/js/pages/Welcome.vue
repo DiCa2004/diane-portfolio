@@ -351,6 +351,62 @@ function technologyList(technologies: string | null): string[] {
                             {{ profile.tagline }}
                         </p>
 
+                        <!-- Mobile Portrait -->
+                        <div
+                            class="relative mx-auto mt-8 mb-2 flex w-full max-w-[350px] flex-col items-center justify-center lg:hidden"
+                        >
+                            <div
+                                class="absolute top-[38%] right-3 h-[70%] w-[82%] -translate-y-1/2 rotate-[-9deg] rounded-[3rem] bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-400 shadow-2xl shadow-violet-300/60"
+                            ></div>
+
+                            <div
+                                class="absolute top-[8%] right-[5%] h-20 w-20 rounded-full border border-white/70 bg-white/25 backdrop-blur"
+                            ></div>
+
+                            <div
+                                class="relative z-10 h-[320px] w-[min(76vw,300px)] max-w-full overflow-hidden rounded-[9rem_9rem_2rem_2rem] border-[7px] border-white/90 bg-gradient-to-br from-violet-200 to-fuchsia-100 shadow-[0_25px_65px_rgba(91,52,150,0.28)] sm:h-[380px] sm:w-[320px]"
+                            >
+                                <img
+                                    v-if="profile.image_url"
+                                    :src="profile.image_url"
+                                    :alt="profile.full_name"
+                                    class="h-full w-full object-cover object-center"
+                                />
+
+                                <div
+                                    v-else
+                                    class="flex h-full w-full items-center justify-center bg-gradient-to-br from-violet-200 to-fuchsia-200"
+                                >
+                                    <span
+                                        class="text-8xl font-black text-violet-700"
+                                        >{{ initials }}</span
+                                    >
+                                </div>
+                            </div>
+
+                            <div
+                                class="relative z-20 -mt-5 inline-flex max-w-[90%] items-center gap-2 rounded-full border border-violet-100 bg-white/90 px-5 py-3 shadow-xl shadow-violet-200/60 backdrop-blur"
+                            >
+                                <span class="shrink-0 text-lg text-violet-600"
+                                    >✦</span
+                                >
+                                <span
+                                    class="text-center text-sm font-black break-words text-violet-800"
+                                    >{{ profile.full_name }}</span
+                                >
+                            </div>
+
+                            <span
+                                class="absolute top-[22%] -left-1 z-20 text-5xl text-violet-500"
+                                >✧</span
+                            >
+                            <span
+                                class="absolute top-[18%] -right-1 z-20 flex h-12 w-12 items-center justify-center rounded-2xl border border-white bg-white/80 text-2xl text-violet-700 shadow-lg"
+                                >✦</span
+                            >
+                        </div>
+
+                        <!-- Action Buttons -->
                         <div class="mt-8 flex flex-wrap items-center gap-3">
                             <a
                                 href="#projects"
@@ -386,9 +442,9 @@ function technologyList(technologies: string | null): string[] {
                         </div>
                     </div>
 
-                    <!-- Portrait -->
+                    <!-- Desktop Portrait -->
                     <div
-                        class="relative mx-auto flex w-full max-w-[470px] min-w-0 flex-col items-center justify-center lg:justify-end"
+                        class="relative mx-auto hidden w-full max-w-[470px] min-w-0 flex-col items-center justify-center lg:flex lg:justify-end"
                     >
                         <div
                             class="absolute top-[38%] right-3 h-[70%] w-[82%] -translate-y-1/2 rotate-[-9deg] rounded-[3rem] bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-400 shadow-2xl shadow-violet-300/60"
@@ -442,6 +498,7 @@ function technologyList(technologies: string | null): string[] {
                     </div>
                 </div>
             </section>
+
 
             <!-- 02. ABOUT -->
             <section

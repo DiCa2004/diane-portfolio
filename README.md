@@ -249,19 +249,53 @@ The following application behaviors are included in the verification process:
 
 ## Screenshots
 
-Place project demonstration screenshots in:
+The following screenshots demonstrate the public portfolio, administrative dashboard, project management features, validation, and mobile layout.
 
-`docs/screenshots/`
+All screenshots are stored in the `screenshots/` directory.
 
-Suggested screenshots:
+### Public Portfolio
 
-- Public portfolio homepage
-- Admin dashboard
-- Project management page
-- Add and edit project forms
-- Project validation messages
-- Public project display
-- Mobile portfolio layout
+**Homepage**
+
+![Public portfolio homepage](screenshots/public-home.png)
+
+**Projects**
+
+![Public projects](screenshots/public-projects.png)
+
+**Skills**
+
+![Public skills section](screenshots/public-skills.png)
+
+**Mobile Homepage**
+
+![Public portfolio mobile layout](screenshots/public-home-mobile.png)
+
+### Admin Dashboard and Project Management
+
+**Admin Dashboard**
+
+![Admin dashboard](screenshots/admin-dashboard.png)
+
+**Manage Projects**
+
+![Manage projects](screenshots/manage-projects.png)
+
+**Add Project**
+
+![Add project form](screenshots/add-project.png)
+
+**Edit Project**
+
+![Edit project form](screenshots/edit-project.png)
+
+**Project Validation**
+
+![Project validation messages](screenshots/project-validation.png)
+
+### Contact Form
+
+![Contact form](screenshots/contact-form.png)
 
 ## Security Notes
 
