@@ -27,6 +27,7 @@ class ProjectRequest extends FormRequest
             'image' => ['nullable', 'image', 'max:3072'],
             'document' => ['nullable', 'mimes:pdf', 'max:10240'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
+            'is_published' => ['required', 'boolean'],
         ];
     }
 }

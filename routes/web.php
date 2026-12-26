@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Admin\EducationExperienceController;
 use App\Http\Controllers\Admin\PortfolioProfileController;
 use App\Http\Controllers\Admin\ProjectController;
@@ -11,6 +12,10 @@ use App\Models\Project;
 use App\Models\Skill;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact.store');
 
 // Public Portfolio Homepage
 Route::get('/', function () {
