@@ -4,15 +4,17 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Skill;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class SkillController extends Controller
 {
     /**
      * Display all skills.
      */
-    public function index()
+    public function index(): Response
     {
         $skills = Skill::query()
             ->orderBy('sort_order')
@@ -27,7 +29,7 @@ class SkillController extends Controller
     /**
      * Show the form for creating a skill.
      */
-    public function create()
+    public function create(): Response
     {
         return Inertia::render('Admin/Skills/Create');
     }
@@ -35,7 +37,7 @@ class SkillController extends Controller
     /**
      * Store a new skill.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $data = $this->validateSkill($request);
 
@@ -48,7 +50,7 @@ class SkillController extends Controller
     /**
      * Show the form for editing a skill.
      */
-    public function edit(Skill $skill)
+    public function edit(Skill $skill): Response
     {
         return Inertia::render('Admin/Skills/Edit', [
             'skill' => $skill,
@@ -58,7 +60,7 @@ class SkillController extends Controller
     /**
      * Update an existing skill.
      */
-    public function update(Request $request, Skill $skill)
+    public function update(Request $request, Skill $skill): RedirectResponse
     {
         $data = $this->validateSkill($request);
 
@@ -71,7 +73,7 @@ class SkillController extends Controller
     /**
      * Delete a skill.
      */
-    public function destroy(Skill $skill)
+    public function destroy(Skill $skill): RedirectResponse
     {
         $skill->delete();
 
@@ -81,6 +83,8 @@ class SkillController extends Controller
 
     /**
      * Validate skill information.
+     *
+     * @return array<string, mixed>
      */
     private function validateSkill(Request $request): array
     {

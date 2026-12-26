@@ -59,7 +59,7 @@ Route::get('/', function () {
 
     return Inertia::render('Welcome', [
         'profile' => [
-            'full_name' => $profile?->full_name ?? 'Diane Caryl C. Largoza',
+            'full_name' => $profile->full_name ?? 'Diane Caryl C. Largoza',
             'professional_title' => $profile?->professional_title,
             'tagline' => $profile?->tagline,
             'introduction' => $profile?->introduction,

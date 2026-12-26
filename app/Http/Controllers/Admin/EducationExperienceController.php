@@ -4,15 +4,17 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\EducationExperience;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class EducationExperienceController extends Controller
 {
     /**
      * Display all education and experience records.
      */
-    public function index()
+    public function index(): Response
     {
         $experiences = EducationExperience::query()
             ->orderBy('sort_order')
@@ -27,7 +29,7 @@ class EducationExperienceController extends Controller
     /**
      * Show the form for creating a record.
      */
-    public function create()
+    public function create(): Response
     {
         return Inertia::render('Admin/Education/Create');
     }
@@ -35,7 +37,7 @@ class EducationExperienceController extends Controller
     /**
      * Store a new education or experience record.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $data = $this->validateExperience($request);
 
@@ -48,7 +50,7 @@ class EducationExperienceController extends Controller
     /**
      * Show the form for editing a record.
      */
-    public function edit(EducationExperience $education)
+    public function edit(EducationExperience $education): Response
     {
         return Inertia::render('Admin/Education/Edit', [
             'experience' => $education,
@@ -61,7 +63,7 @@ class EducationExperienceController extends Controller
     public function update(
         Request $request,
         EducationExperience $education
-    ) {
+    ): RedirectResponse {
         $data = $this->validateExperience($request);
 
         $education->update($data);
@@ -73,7 +75,7 @@ class EducationExperienceController extends Controller
     /**
      * Delete a record.
      */
-    public function destroy(EducationExperience $education)
+    public function destroy(EducationExperience $education): RedirectResponse
     {
         $education->delete();
 
@@ -83,6 +85,8 @@ class EducationExperienceController extends Controller
 
     /**
      * Validate education and experience information.
+     *
+     * @return array<string, mixed>
      */
     private function validateExperience(Request $request): array
     {

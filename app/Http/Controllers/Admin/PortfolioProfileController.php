@@ -4,16 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\PortfolioProfile;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class PortfolioProfileController extends Controller
 {
     /**
      * Display the portfolio profile editing page.
      */
-    public function edit()
+    public function edit(): Response
     {
         $profile = PortfolioProfile::query()->first();
 
@@ -25,7 +27,7 @@ class PortfolioProfileController extends Controller
     /**
      * Save or update the portfolio profile.
      */
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'full_name' => ['required', 'string', 'max:255'],
@@ -46,6 +48,14 @@ class PortfolioProfileController extends Controller
         if ($request->hasFile('profile_image')) {
             $newImage = $request->file('profile_image')
                 ->store('portfolio/profile', 'public');
+
+            if ($newImage === false) {
+                return back()
+                    ->withErrors([
+                        'profile_image' => 'The profile image could not be uploaded. Please try again.',
+                    ])
+                    ->withInput();
+            }
 
             if ($profile->profile_image_path) {
                 Storage::disk('public')->delete(
