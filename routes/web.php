@@ -1,11 +1,11 @@
 
 <?php
 
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Admin\EducationExperienceController;
 use App\Http\Controllers\Admin\PortfolioProfileController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SkillController;
+use App\Http\Controllers\ContactController;
 use App\Models\EducationExperience;
 use App\Models\PortfolioProfile;
 use App\Models\Project;
@@ -32,10 +32,10 @@ Route::get('/', function () {
             'description' => $project->description,
             'technologies' => $project->technologies,
             'image_url' => $project->image_path
-                ? asset('storage/' . $project->image_path)
+                ? asset('storage/'.$project->image_path)
                 : null,
             'document_url' => $project->document_path
-                ? asset('storage/' . $project->document_path)
+                ? asset('storage/'.$project->document_path)
                 : null,
         ]);
 
@@ -69,7 +69,7 @@ Route::get('/', function () {
             'email' => $profile?->email,
             'location' => $profile?->location,
             'image_url' => $profile?->profile_image_path
-                ? asset('storage/' . $profile->profile_image_path)
+                ? asset('storage/'.$profile->profile_image_path)
                 : null,
         ],
         'projects' => $projects,

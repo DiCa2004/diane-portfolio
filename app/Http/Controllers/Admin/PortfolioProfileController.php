@@ -41,7 +41,7 @@ class PortfolioProfileController extends Controller
         ]);
 
         $profile = PortfolioProfile::query()->first()
-            ?? new PortfolioProfile();
+            ?? new PortfolioProfile;
 
         if ($request->hasFile('profile_image')) {
             $newImage = $request->file('profile_image')

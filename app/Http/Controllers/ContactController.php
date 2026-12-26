@@ -19,7 +19,7 @@ class ContactController extends Controller
             ->where('email', '!=', '')
             ->value('email');
 
-        if (!$recipient) {
+        if (! $recipient) {
             return back()->withErrors([
                 'message' => 'The contact email address is not configured.',
             ]);

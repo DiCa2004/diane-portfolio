@@ -14,9 +14,9 @@ class EnsurePortfolioOwner
         $userEmail = $request->user()?->email;
 
         if (
-            !is_string($ownerEmail) ||
+            ! is_string($ownerEmail) ||
             trim($ownerEmail) === '' ||
-            !is_string($userEmail) ||
+            ! is_string($userEmail) ||
             strcasecmp(trim($userEmail), trim($ownerEmail)) !== 0
         ) {
             abort(403, 'You are not authorized to access the portfolio management area.');
