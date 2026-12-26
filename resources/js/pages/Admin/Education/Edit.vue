@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
@@ -80,9 +79,7 @@ function submit() {
                 ← Back to Education and Experience
             </Link>
 
-            <h1 class="mt-4 text-2xl font-bold tracking-tight">
-                Edit Record
-            </h1>
+            <h1 class="mt-4 text-2xl font-bold tracking-tight">Edit Record</h1>
 
             <p class="mt-1 text-sm text-muted-foreground">
                 Update the information and visibility of this record.
@@ -119,7 +116,9 @@ function submit() {
                     placeholder="e.g. Caraga State University"
                     validation="required"
                     validation-visibility="blur"
-                    :errors="form.errors.institution ? [form.errors.institution] : []"
+                    :errors="
+                        form.errors.institution ? [form.errors.institution] : []
+                    "
                     :classes="inputClasses"
                 />
 
@@ -161,7 +160,9 @@ function submit() {
                     help="Lower numbers appear first on your portfolio."
                     validation="min:0"
                     validation-visibility="blur"
-                    :errors="form.errors.sort_order ? [form.errors.sort_order] : []"
+                    :errors="
+                        form.errors.sort_order ? [form.errors.sort_order] : []
+                    "
                     :classes="inputClasses"
                 />
 

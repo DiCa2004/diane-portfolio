@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 
@@ -44,9 +43,10 @@ function deleteExperience(experience: Experience) {
     <Head title="Manage Education and Experience" />
 
     <div class="flex flex-col gap-6 p-4 md:p-6">
-
         <!-- Page Heading -->
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div
+            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
             <div>
                 <Link
                     href="/dashboard"
@@ -60,7 +60,8 @@ function deleteExperience(experience: Experience) {
                 </h1>
 
                 <p class="mt-1 text-sm text-muted-foreground">
-                    Add, organize, and manage your educational background and experiences.
+                    Add, organize, and manage your educational background and
+                    experiences.
                 </p>
             </div>
 
@@ -73,10 +74,10 @@ function deleteExperience(experience: Experience) {
         </div>
 
         <!-- Total Records -->
-        <div class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm">
-            <p class="text-sm text-muted-foreground">
-                Total Records
-            </p>
+        <div
+            class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm"
+        >
+            <p class="text-sm text-muted-foreground">Total Records</p>
 
             <p class="mt-2 text-3xl font-bold tabular-nums">
                 {{ experiences.total }}
@@ -88,12 +89,11 @@ function deleteExperience(experience: Experience) {
         </div>
 
         <!-- Records List -->
-        <section class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm">
-
+        <section
+            class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm"
+        >
             <div class="border-b border-sidebar-border p-5">
-                <h2 class="font-semibold">
-                    Your Education and Experience
-                </h2>
+                <h2 class="font-semibold">Your Education and Experience</h2>
 
                 <p class="mt-1 text-sm text-muted-foreground">
                     Manage the records displayed on your public portfolio.
@@ -105,16 +105,17 @@ function deleteExperience(experience: Experience) {
                 v-if="experiences.data.length === 0"
                 class="flex flex-col items-center px-6 py-16 text-center"
             >
-                <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-muted text-2xl">
+                <div
+                    class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-muted text-2xl"
+                >
                     +
                 </div>
 
-                <h3 class="text-lg font-semibold">
-                    No records added yet
-                </h3>
+                <h3 class="text-lg font-semibold">No records added yet</h3>
 
                 <p class="mt-2 max-w-sm text-sm text-muted-foreground">
-                    Start by adding your educational background or first experience.
+                    Start by adding your educational background or first
+                    experience.
                 </p>
 
                 <Link
@@ -127,30 +128,34 @@ function deleteExperience(experience: Experience) {
 
             <!-- Records -->
             <div v-else class="divide-y divide-sidebar-border">
-
                 <article
                     v-for="experience in experiences.data"
                     :key="experience.id"
                     class="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
                 >
                     <div class="min-w-0 flex-1">
-
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-semibold">
                                 {{ experience.institution }}
                             </h3>
 
-                            <span class="rounded-full bg-violet-100 px-2.5 py-1 text-xs font-medium text-violet-700 dark:bg-violet-900/30 dark:text-violet-400">
+                            <span
+                                class="rounded-full bg-violet-100 px-2.5 py-1 text-xs font-medium text-violet-700 dark:bg-violet-900/30 dark:text-violet-400"
+                            >
                                 {{ experience.category }}
                             </span>
 
                             <span
-                                :class="experience.is_visible
-                                    ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                                    : 'bg-muted text-muted-foreground'"
+                                :class="
+                                    experience.is_visible
+                                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                                        : 'bg-muted text-muted-foreground'
+                                "
                                 class="rounded-full px-2.5 py-1 text-xs font-medium"
                             >
-                                {{ experience.is_visible ? 'Visible' : 'Hidden' }}
+                                {{
+                                    experience.is_visible ? 'Visible' : 'Hidden'
+                                }}
                             </span>
                         </div>
 
@@ -163,12 +168,10 @@ function deleteExperience(experience: Experience) {
                             <span class="mx-1">•</span>
                             Display Order: {{ experience.sort_order }}
                         </p>
-
                     </div>
 
                     <!-- Actions -->
                     <div class="flex flex-wrap items-center gap-2">
-
                         <Link
                             :href="`/admin/education/${experience.id}/edit`"
                             class="rounded-lg border border-sidebar-border px-3 py-2 text-sm transition hover:bg-muted"
@@ -183,10 +186,8 @@ function deleteExperience(experience: Experience) {
                         >
                             Delete
                         </button>
-
                     </div>
                 </article>
-
             </div>
 
             <!-- Pagination -->
@@ -195,12 +196,11 @@ function deleteExperience(experience: Experience) {
                 class="flex flex-col justify-between gap-3 border-t border-sidebar-border p-4 sm:flex-row sm:items-center"
             >
                 <p class="text-sm text-muted-foreground">
-                    Showing {{ experiences.from }}–{{ experiences.to }}
-                    of {{ experiences.total }} records
+                    Showing {{ experiences.from }}–{{ experiences.to }} of
+                    {{ experiences.total }} records
                 </p>
 
                 <div class="flex items-center gap-2">
-
                     <Link
                         v-if="experiences.prev_page_url"
                         :href="experiences.prev_page_url"
@@ -210,7 +210,8 @@ function deleteExperience(experience: Experience) {
                     </Link>
 
                     <span class="px-3 text-sm text-muted-foreground">
-                        Page {{ experiences.current_page }} of {{ experiences.last_page }}
+                        Page {{ experiences.current_page }} of
+                        {{ experiences.last_page }}
                     </span>
 
                     <Link
@@ -220,11 +221,8 @@ function deleteExperience(experience: Experience) {
                     >
                         Next
                     </Link>
-
                 </div>
             </div>
-
         </section>
-
     </div>
 </template>

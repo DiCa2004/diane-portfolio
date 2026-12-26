@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
@@ -63,9 +62,7 @@ function submit() {
                 ← Back to Projects
             </Link>
 
-            <h1 class="mt-4 text-2xl font-bold">
-                Add New Project
-            </h1>
+            <h1 class="mt-4 text-2xl font-bold">Add New Project</h1>
 
             <p class="mt-1 text-sm text-muted-foreground">
                 Enter the details of the project you want to showcase.
@@ -79,8 +76,9 @@ function submit() {
             @submit="submit"
             messages-class="text-sm text-red-500"
         >
-            <div class="space-y-5 rounded-xl border border-sidebar-border bg-card p-6 shadow-sm">
-
+            <div
+                class="space-y-5 rounded-xl border border-sidebar-border bg-card p-6 shadow-sm"
+            >
                 <!-- Project Title -->
                 <FormKit
                     v-model="form.title"
@@ -110,7 +108,9 @@ function submit() {
                     :validation-messages="{
                         required: 'Project Description is required.',
                     }"
-                    :errors="form.errors.description ? [form.errors.description] : []"
+                    :errors="
+                        form.errors.description ? [form.errors.description] : []
+                    "
                     :classes="inputClasses"
                 />
 
@@ -122,7 +122,11 @@ function submit() {
                     label="Technologies Used"
                     placeholder="e.g. HTML, CSS, JavaScript, Laravel"
                     help="Separate technologies with commas."
-                    :errors="form.errors.technologies ? [form.errors.technologies] : []"
+                    :errors="
+                        form.errors.technologies
+                            ? [form.errors.technologies]
+                            : []
+                    "
                     :classes="inputClasses"
                 />
 
@@ -182,7 +186,9 @@ function submit() {
                     number="integer"
                     validation="min:0"
                     validation-visibility="blur"
-                    :errors="form.errors.sort_order ? [form.errors.sort_order] : []"
+                    :errors="
+                        form.errors.sort_order ? [form.errors.sort_order] : []
+                    "
                     :classes="inputClasses"
                 />
 
@@ -196,7 +202,9 @@ function submit() {
                 />
 
                 <!-- Actions -->
-                <div class="flex flex-col-reverse gap-3 border-t border-sidebar-border pt-5 sm:flex-row sm:justify-end">
+                <div
+                    class="flex flex-col-reverse gap-3 border-t border-sidebar-border pt-5 sm:flex-row sm:justify-end"
+                >
                     <Link
                         href="/admin/projects"
                         class="rounded-lg border border-sidebar-border px-4 py-2 text-center text-sm font-medium hover:bg-muted"

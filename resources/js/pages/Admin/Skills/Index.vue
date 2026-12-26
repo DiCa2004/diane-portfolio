@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 
@@ -42,9 +41,10 @@ function deleteSkill(skill: Skill) {
     <Head title="Manage Skills" />
 
     <div class="flex flex-col gap-6 p-4 md:p-6">
-
         <!-- Page Heading -->
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div
+            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
             <div>
                 <Link
                     href="/dashboard"
@@ -58,7 +58,8 @@ function deleteSkill(skill: Skill) {
                 </h1>
 
                 <p class="mt-1 text-sm text-muted-foreground">
-                    Add, organize, and manage the skills displayed on your portfolio.
+                    Add, organize, and manage the skills displayed on your
+                    portfolio.
                 </p>
             </div>
 
@@ -71,10 +72,10 @@ function deleteSkill(skill: Skill) {
         </div>
 
         <!-- Skill Count -->
-        <div class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm">
-            <p class="text-sm text-muted-foreground">
-                Total Skills
-            </p>
+        <div
+            class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm"
+        >
+            <p class="text-sm text-muted-foreground">Total Skills</p>
 
             <p class="mt-2 text-3xl font-bold tabular-nums">
                 {{ skills.total }}
@@ -86,15 +87,15 @@ function deleteSkill(skill: Skill) {
         </div>
 
         <!-- Skills List -->
-        <section class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm">
-
+        <section
+            class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm"
+        >
             <div class="border-b border-sidebar-border p-5">
-                <h2 class="font-semibold">
-                    Your Skills
-                </h2>
+                <h2 class="font-semibold">Your Skills</h2>
 
                 <p class="mt-1 text-sm text-muted-foreground">
-                    Manage the skills and descriptions shown on your public portfolio.
+                    Manage the skills and descriptions shown on your public
+                    portfolio.
                 </p>
             </div>
 
@@ -103,13 +104,13 @@ function deleteSkill(skill: Skill) {
                 v-if="skills.data.length === 0"
                 class="flex flex-col items-center px-6 py-16 text-center"
             >
-                <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-muted text-2xl">
+                <div
+                    class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-muted text-2xl"
+                >
                     +
                 </div>
 
-                <h3 class="text-lg font-semibold">
-                    No skills added yet
-                </h3>
+                <h3 class="text-lg font-semibold">No skills added yet</h3>
 
                 <p class="mt-2 max-w-sm text-sm text-muted-foreground">
                     Start by adding your first skill.
@@ -125,23 +126,23 @@ function deleteSkill(skill: Skill) {
 
             <!-- Skills Records -->
             <div v-else class="divide-y divide-sidebar-border">
-
                 <article
                     v-for="skill in skills.data"
                     :key="skill.id"
                     class="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
                 >
                     <div class="min-w-0 flex-1">
-
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-semibold">
                                 {{ skill.name }}
                             </h3>
 
                             <span
-                                :class="skill.is_visible
-                                    ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                                    : 'bg-muted text-muted-foreground'"
+                                :class="
+                                    skill.is_visible
+                                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                                        : 'bg-muted text-muted-foreground'
+                                "
                                 class="rounded-full px-2.5 py-1 text-xs font-medium"
                             >
                                 {{ skill.is_visible ? 'Visible' : 'Hidden' }}
@@ -149,18 +150,18 @@ function deleteSkill(skill: Skill) {
                         </div>
 
                         <p class="mt-2 text-sm text-muted-foreground">
-                            {{ skill.description || 'No description provided.' }}
+                            {{
+                                skill.description || 'No description provided.'
+                            }}
                         </p>
 
                         <p class="mt-2 text-xs text-muted-foreground">
                             Display Order: {{ skill.sort_order }}
                         </p>
-
                     </div>
 
                     <!-- Actions -->
                     <div class="flex flex-wrap items-center gap-2">
-
                         <Link
                             :href="`/admin/skills/${skill.id}/edit`"
                             class="rounded-lg border border-sidebar-border px-3 py-2 text-sm transition hover:bg-muted"
@@ -175,10 +176,8 @@ function deleteSkill(skill: Skill) {
                         >
                             Delete
                         </button>
-
                     </div>
                 </article>
-
             </div>
 
             <!-- Pagination -->
@@ -187,12 +186,11 @@ function deleteSkill(skill: Skill) {
                 class="flex flex-col justify-between gap-3 border-t border-sidebar-border p-4 sm:flex-row sm:items-center"
             >
                 <p class="text-sm text-muted-foreground">
-                    Showing {{ skills.from }}–{{ skills.to }}
-                    of {{ skills.total }} skills
+                    Showing {{ skills.from }}–{{ skills.to }} of
+                    {{ skills.total }} skills
                 </p>
 
                 <div class="flex items-center gap-2">
-
                     <Link
                         v-if="skills.prev_page_url"
                         :href="skills.prev_page_url"
@@ -212,11 +210,8 @@ function deleteSkill(skill: Skill) {
                     >
                         Next
                     </Link>
-
                 </div>
             </div>
-
         </section>
-
     </div>
 </template>

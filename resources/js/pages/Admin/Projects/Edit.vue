@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
@@ -62,15 +61,13 @@ function handleDocumentChange(event: Event) {
 }
 
 function submit() {
-    form
-        .transform((data) => ({
-            ...data,
-            sort_order: Number(data.sort_order),
-            _method: 'put',
-        }))
-        .post(`/admin/projects/${props.project.id}`, {
-            forceFormData: true,
-        });
+    form.transform((data) => ({
+        ...data,
+        sort_order: Number(data.sort_order),
+        _method: 'put',
+    })).post(`/admin/projects/${props.project.id}`, {
+        forceFormData: true,
+    });
 }
 </script>
 
@@ -130,7 +127,10 @@ function submit() {
                     v-model="form.description"
                 />
 
-                <p v-if="form.errors.description" class="mt-1 text-sm text-red-500">
+                <p
+                    v-if="form.errors.description"
+                    class="mt-1 text-sm text-red-500"
+                >
                     {{ form.errors.description }}
                 </p>
             </div>
@@ -145,7 +145,10 @@ function submit() {
                     v-model="form.technologies"
                 />
 
-                <p v-if="form.errors.technologies" class="mt-1 text-sm text-red-500">
+                <p
+                    v-if="form.errors.technologies"
+                    class="mt-1 text-sm text-red-500"
+                >
                     {{ form.errors.technologies }}
                 </p>
             </div>
@@ -186,7 +189,10 @@ function submit() {
                         Leave empty to keep the current image. Maximum: 3 MB.
                     </p>
 
-                    <p v-if="form.errors.image" class="mt-1 text-sm text-red-500">
+                    <p
+                        v-if="form.errors.image"
+                        class="mt-1 text-sm text-red-500"
+                    >
                         {{ form.errors.image }}
                     </p>
                 </div>
@@ -228,10 +234,14 @@ function submit() {
                     />
 
                     <p class="mt-1 text-xs text-muted-foreground">
-                        Leave empty to keep the current document. Maximum: 10 MB.
+                        Leave empty to keep the current document. Maximum: 10
+                        MB.
                     </p>
 
-                    <p v-if="form.errors.document" class="mt-1 text-sm text-red-500">
+                    <p
+                        v-if="form.errors.document"
+                        class="mt-1 text-sm text-red-500"
+                    >
                         {{ form.errors.document }}
                     </p>
                 </div>
@@ -248,7 +258,10 @@ function submit() {
                     v-model="form.sort_order"
                 />
 
-                <p v-if="form.errors.sort_order" class="mt-1 text-sm text-red-500">
+                <p
+                    v-if="form.errors.sort_order"
+                    class="mt-1 text-sm text-red-500"
+                >
                     {{ form.errors.sort_order }}
                 </p>
             </div>
@@ -263,7 +276,9 @@ function submit() {
                 />
             </div>
 
-            <div class="flex flex-col-reverse gap-3 border-t border-sidebar-border pt-5 sm:flex-row sm:justify-end">
+            <div
+                class="flex flex-col-reverse gap-3 border-t border-sidebar-border pt-5 sm:flex-row sm:justify-end"
+            >
                 <Link
                     href="/admin/projects"
                     class="rounded-lg border border-sidebar-border px-4 py-2 text-center text-sm font-medium hover:bg-muted"

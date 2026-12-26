@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
@@ -55,9 +54,7 @@ function submit() {
                 ← Back to Skills
             </Link>
 
-            <h1 class="mt-4 text-2xl font-bold tracking-tight">
-                Add Skill
-            </h1>
+            <h1 class="mt-4 text-2xl font-bold tracking-tight">Add Skill</h1>
 
             <p class="mt-1 text-sm text-muted-foreground">
                 Add a new skill to display on your public portfolio.
@@ -93,7 +90,9 @@ function submit() {
                     label="Description"
                     rows="4"
                     placeholder="Briefly describe this skill and how you use it."
-                    :errors="form.errors.description ? [form.errors.description] : []"
+                    :errors="
+                        form.errors.description ? [form.errors.description] : []
+                    "
                     :classes="inputClasses"
                 />
 
@@ -108,7 +107,9 @@ function submit() {
                     help="Lower numbers appear first on your portfolio."
                     validation="min:0"
                     validation-visibility="blur"
-                    :errors="form.errors.sort_order ? [form.errors.sort_order] : []"
+                    :errors="
+                        form.errors.sort_order ? [form.errors.sort_order] : []
+                    "
                     :classes="inputClasses"
                 />
 

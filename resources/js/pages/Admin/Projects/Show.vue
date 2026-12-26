@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
@@ -21,9 +20,7 @@ const props = defineProps<{
 }>();
 
 const imageUrl = computed(() =>
-    props.project.image_path
-        ? `/storage/${props.project.image_path}`
-        : null,
+    props.project.image_path ? `/storage/${props.project.image_path}` : null,
 );
 
 const documentUrl = computed(() =>
@@ -45,7 +42,9 @@ const documentUrl = computed(() =>
                 ← Back to Projects
             </Link>
 
-            <div class="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div
+                class="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center"
+            >
                 <div>
                     <h1 class="text-2xl font-bold">Project Details</h1>
                     <p class="mt-1 text-sm text-muted-foreground">
@@ -62,7 +61,9 @@ const documentUrl = computed(() =>
             </div>
         </div>
 
-        <section class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm">
+        <section
+            class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm"
+        >
             <div v-if="imageUrl" class="border-b border-sidebar-border">
                 <img
                     :src="imageUrl"
@@ -84,9 +85,11 @@ const documentUrl = computed(() =>
                     </h2>
 
                     <span
-                        :class="props.project.is_published
-                            ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                            : 'bg-muted text-muted-foreground'"
+                        :class="
+                            props.project.is_published
+                                ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                                : 'bg-muted text-muted-foreground'
+                        "
                         class="rounded-full px-3 py-1 text-xs font-medium"
                     >
                         {{ props.project.is_published ? 'Published' : 'Draft' }}
@@ -95,13 +98,17 @@ const documentUrl = computed(() =>
 
                 <div>
                     <h3 class="mb-2 text-sm font-semibold">Description</h3>
-                    <p class="whitespace-pre-wrap text-sm leading-7 text-muted-foreground">
+                    <p
+                        class="text-sm leading-7 whitespace-pre-wrap text-muted-foreground"
+                    >
                         {{ props.project.description }}
                     </p>
                 </div>
 
                 <div>
-                    <h3 class="mb-2 text-sm font-semibold">Technologies Used</h3>
+                    <h3 class="mb-2 text-sm font-semibold">
+                        Technologies Used
+                    </h3>
                     <p class="text-sm text-muted-foreground">
                         {{ props.project.technologies || 'Not specified' }}
                     </p>
@@ -125,9 +132,13 @@ const documentUrl = computed(() =>
                     </p>
                 </div>
 
-                <div class="grid gap-4 border-t border-sidebar-border pt-5 sm:grid-cols-2">
+                <div
+                    class="grid gap-4 border-t border-sidebar-border pt-5 sm:grid-cols-2"
+                >
                     <div>
-                        <p class="text-xs text-muted-foreground">Display Order</p>
+                        <p class="text-xs text-muted-foreground">
+                            Display Order
+                        </p>
                         <p class="mt-1 text-sm font-medium">
                             {{ props.project.sort_order }}
                         </p>

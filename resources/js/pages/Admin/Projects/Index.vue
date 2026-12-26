@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 
@@ -43,16 +42,18 @@ function deleteProject(project: Project) {
     <Head title="Manage Projects" />
 
     <div class="flex flex-col gap-6 p-4 md:p-6">
-
         <!-- Page Heading -->
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div
+            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
             <div>
                 <h1 class="text-2xl font-bold tracking-tight">
                     Manage Projects
                 </h1>
 
                 <p class="mt-1 text-sm text-muted-foreground">
-                    Add, organize, and manage the projects displayed in your portfolio.
+                    Add, organize, and manage the projects displayed in your
+                    portfolio.
                 </p>
             </div>
 
@@ -65,10 +66,10 @@ function deleteProject(project: Project) {
         </div>
 
         <!-- Project Count -->
-        <div class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm">
-            <p class="text-sm text-muted-foreground">
-                Total Projects
-            </p>
+        <div
+            class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm"
+        >
+            <p class="text-sm text-muted-foreground">Total Projects</p>
 
             <p class="mt-2 text-3xl font-bold">
                 {{ projects.total }}
@@ -76,12 +77,11 @@ function deleteProject(project: Project) {
         </div>
 
         <!-- Projects List -->
-        <section class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm">
-
+        <section
+            class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm"
+        >
             <div class="border-b border-sidebar-border p-5">
-                <h2 class="font-semibold">
-                    Your Projects
-                </h2>
+                <h2 class="font-semibold">Your Projects</h2>
 
                 <p class="mt-1 text-sm text-muted-foreground">
                     All projects saved in your database.
@@ -93,13 +93,13 @@ function deleteProject(project: Project) {
                 v-if="projects.data.length === 0"
                 class="flex flex-col items-center px-6 py-16 text-center"
             >
-                <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-muted text-2xl">
+                <div
+                    class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-muted text-2xl"
+                >
                     +
                 </div>
 
-                <h3 class="text-lg font-semibold">
-                    No projects yet
-                </h3>
+                <h3 class="text-lg font-semibold">No projects yet</h3>
 
                 <p class="mt-2 max-w-sm text-sm text-muted-foreground">
                     Start building your portfolio by adding your first project.
@@ -115,14 +115,12 @@ function deleteProject(project: Project) {
 
             <!-- Project Cards -->
             <div v-else class="divide-y divide-sidebar-border">
-
                 <article
                     v-for="project in projects.data"
                     :key="project.id"
                     class="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
                 >
                     <div class="min-w-0 flex-1">
-
                         <div class="flex flex-wrap items-center gap-2">
                             <h3 class="font-semibold">
                                 {{ project.title }}
@@ -137,30 +135,26 @@ function deleteProject(project: Project) {
                                 class="rounded-full px-2.5 py-1 text-xs font-medium"
                             >
                                 {{
-                                    project.is_published
-                                        ? 'Published'
-                                        : 'Draft'
+                                    project.is_published ? 'Published' : 'Draft'
                                 }}
                             </span>
                         </div>
 
-                        <p class="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                        <p
+                            class="mt-2 line-clamp-2 text-sm text-muted-foreground"
+                        >
                             {{ project.description }}
                         </p>
 
                         <p class="mt-2 text-xs text-muted-foreground">
-                            <span class="font-medium">
-                                Technologies:
-                            </span>
+                            <span class="font-medium"> Technologies: </span>
 
                             {{ project.technologies || 'Not specified' }}
                         </p>
-
                     </div>
 
                     <!-- Project Actions -->
                     <div class="flex flex-wrap items-center gap-2">
-
                         <Link
                             :href="`/admin/projects/${project.id}`"
                             class="rounded-lg border border-sidebar-border px-3 py-2 text-sm hover:bg-muted"
@@ -182,10 +176,8 @@ function deleteProject(project: Project) {
                         >
                             Delete
                         </button>
-
                     </div>
                 </article>
-
             </div>
 
             <!-- Pagination -->
@@ -194,12 +186,11 @@ function deleteProject(project: Project) {
                 class="flex flex-col justify-between gap-3 border-t border-sidebar-border p-4 sm:flex-row sm:items-center"
             >
                 <p class="text-sm text-muted-foreground">
-                    Showing {{ projects.from }}–{{ projects.to }}
-                    of {{ projects.total }} projects
+                    Showing {{ projects.from }}–{{ projects.to }} of
+                    {{ projects.total }} projects
                 </p>
 
                 <div class="flex items-center gap-2">
-
                     <Link
                         v-if="projects.prev_page_url"
                         :href="projects.prev_page_url"
@@ -209,7 +200,8 @@ function deleteProject(project: Project) {
                     </Link>
 
                     <span class="px-3 text-sm text-muted-foreground">
-                        Page {{ projects.current_page }} of {{ projects.last_page }}
+                        Page {{ projects.current_page }} of
+                        {{ projects.last_page }}
                     </span>
 
                     <Link
@@ -219,11 +211,8 @@ function deleteProject(project: Project) {
                     >
                         Next
                     </Link>
-
                 </div>
             </div>
-
         </section>
-
     </div>
 </template>

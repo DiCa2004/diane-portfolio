@@ -1,4 +1,3 @@
-
 # Personal Portfolio with an Admin Dashboard
 
 A web-based personal portfolio with a private administration dashboard for managing portfolio information and projects.
@@ -8,6 +7,7 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 ## Features
 
 ### Public Portfolio
+
 - Display personal profile and introduction.
 - Display skills and competencies.
 - Display education and experience.
@@ -16,6 +16,7 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 - Automatically retrieve published projects from the database.
 
 ### Admin Dashboard
+
 - Secure owner-only authentication.
 - Dashboard statistics and recent projects.
 - Create, view, update, and delete projects.
@@ -26,6 +27,7 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 - Manage education and experience.
 
 ### Security and Validation
+
 - Laravel authentication.
 - Owner-only access restrictions.
 - Laravel Form Request validation.
@@ -34,17 +36,17 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Laravel 13 | Backend framework |
-| PHP 8.4 | Server-side programming |
-| Vue 3 | Frontend framework |
-| Inertia.js | Backend and frontend integration |
-| Tailwind CSS | Interface styling |
-| FormKit | Project form components and validation |
-| PostgreSQL 17 | Main application database |
-| SQLite | Automated testing database |
-| Vite | Frontend build tool |
+| Technology    | Purpose                                |
+| ------------- | -------------------------------------- |
+| Laravel 13    | Backend framework                      |
+| PHP 8.4       | Server-side programming                |
+| Vue 3         | Frontend framework                     |
+| Inertia.js    | Backend and frontend integration       |
+| Tailwind CSS  | Interface styling                      |
+| FormKit       | Project form components and validation |
+| PostgreSQL 17 | Main application database              |
+| SQLite        | Automated testing database             |
+| Vite          | Frontend build tool                    |
 
 ## System Requirements
 
@@ -169,6 +171,7 @@ php artisan test
 The PHPUnit configuration uses an in-memory SQLite database for testing, separate from the PostgreSQL application database.
 
 Tests cover:
+
 - Authentication
 - Dashboard access restrictions
 - Portfolio owner authorization
@@ -205,6 +208,7 @@ Place project demonstration screenshots in:
 `docs/screenshots/`
 
 Suggested screenshots:
+
 - Public portfolio homepage
 - Admin dashboard
 - Project management page

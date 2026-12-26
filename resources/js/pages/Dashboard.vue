@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import { dashboard } from '@/routes';
@@ -34,9 +33,10 @@ defineOptions({
     <Head title="Dashboard" />
 
     <div class="flex flex-col gap-6 p-4 md:p-6">
-
         <!-- Page Heading -->
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div
+            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
             <div>
                 <h1 class="text-2xl font-bold tracking-tight">
                     Portfolio Dashboard
@@ -57,15 +57,18 @@ defineOptions({
 
         <!-- Statistics -->
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-
             <!-- Total Projects -->
-            <div class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm">
+            <div
+                class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm"
+            >
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-muted-foreground">
                         Total Projects
                     </p>
 
-                    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100 text-lg text-violet-700 dark:bg-violet-900/30 dark:text-violet-400">
+                    <span
+                        class="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100 text-lg text-violet-700 dark:bg-violet-900/30 dark:text-violet-400"
+                    >
                         ▦
                     </span>
                 </div>
@@ -80,13 +83,17 @@ defineOptions({
             </div>
 
             <!-- Published Projects -->
-            <div class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm">
+            <div
+                class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm"
+            >
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-muted-foreground">
                         Published Projects
                     </p>
 
-                    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 text-lg text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                    <span
+                        class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 text-lg text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                    >
                         ✓
                     </span>
                 </div>
@@ -101,13 +108,17 @@ defineOptions({
             </div>
 
             <!-- Draft Projects -->
-            <div class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm">
+            <div
+                class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm"
+            >
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-medium text-muted-foreground">
                         Draft Projects
                     </p>
 
-                    <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 text-lg text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+                    <span
+                        class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 text-lg text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
+                    >
                         ◷
                     </span>
                 </div>
@@ -120,17 +131,17 @@ defineOptions({
                     Saved but not yet published
                 </p>
             </div>
-
         </div>
 
         <!-- Recent Projects -->
-        <section class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm">
-
-            <div class="flex flex-col justify-between gap-3 border-b border-sidebar-border p-5 sm:flex-row sm:items-center">
+        <section
+            class="overflow-hidden rounded-xl border border-sidebar-border bg-card shadow-sm"
+        >
+            <div
+                class="flex flex-col justify-between gap-3 border-b border-sidebar-border p-5 sm:flex-row sm:items-center"
+            >
                 <div>
-                    <h2 class="font-semibold">
-                        Recent Projects
-                    </h2>
+                    <h2 class="font-semibold">Recent Projects</h2>
 
                     <p class="mt-1 text-sm text-muted-foreground">
                         Your latest projects added to the portfolio.
@@ -150,13 +161,13 @@ defineOptions({
                 v-if="props.recentProjects.length === 0"
                 class="px-6 py-12 text-center"
             >
-                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-muted text-xl">
+                <div
+                    class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-muted text-xl"
+                >
                     +
                 </div>
 
-                <h3 class="mt-4 font-semibold">
-                    No projects yet
-                </h3>
+                <h3 class="mt-4 font-semibold">No projects yet</h3>
 
                 <p class="mt-2 text-sm text-muted-foreground">
                     Add your first project to start building your portfolio.
@@ -172,7 +183,6 @@ defineOptions({
 
             <!-- Projects List -->
             <div v-else class="divide-y divide-sidebar-border">
-
                 <article
                     v-for="project in props.recentProjects"
                     :key="project.id"
@@ -185,12 +195,16 @@ defineOptions({
                             </h3>
 
                             <span
-                                :class="project.is_published
-                                    ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                                    : 'bg-muted text-muted-foreground'"
+                                :class="
+                                    project.is_published
+                                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                                        : 'bg-muted text-muted-foreground'
+                                "
                                 class="rounded-full px-2.5 py-1 text-xs font-medium"
                             >
-                                {{ project.is_published ? 'Published' : 'Draft' }}
+                                {{
+                                    project.is_published ? 'Published' : 'Draft'
+                                }}
                             </span>
                         </div>
 
@@ -215,25 +229,19 @@ defineOptions({
                         </Link>
                     </div>
                 </article>
-
             </div>
         </section>
 
         <!-- Quick Access -->
         <section>
-            <h2 class="mb-4 font-semibold">
-                Quick Access
-            </h2>
+            <h2 class="mb-4 font-semibold">Quick Access</h2>
 
             <div class="grid gap-4 sm:grid-cols-2">
-
                 <Link
                     href="/admin/projects"
                     class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm transition hover:border-primary/50 hover:shadow-md"
                 >
-                    <h3 class="font-semibold">
-                        Manage Projects
-                    </h3>
+                    <h3 class="font-semibold">Manage Projects</h3>
 
                     <p class="mt-2 text-sm text-muted-foreground">
                         View, edit, publish, and delete your portfolio projects.
@@ -248,21 +256,18 @@ defineOptions({
                     href="/"
                     class="rounded-xl border border-sidebar-border bg-card p-5 shadow-sm transition hover:border-primary/50 hover:shadow-md"
                 >
-                    <h3 class="font-semibold">
-                        View Public Portfolio
-                    </h3>
+                    <h3 class="font-semibold">View Public Portfolio</h3>
 
                     <p class="mt-2 text-sm text-muted-foreground">
-                        Preview the website visitors see when they open your portfolio.
+                        Preview the website visitors see when they open your
+                        portfolio.
                     </p>
 
                     <p class="mt-4 text-sm font-medium text-primary">
                         Visit Homepage →
                     </p>
                 </Link>
-
             </div>
         </section>
-
     </div>
 </template>
