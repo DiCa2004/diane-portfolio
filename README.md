@@ -14,6 +14,7 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 - Showcase published projects.
 - Display uploaded project images and PDF documents.
 - Automatically retrieve published projects from the database.
+- Provide a contact form for visitors to send messages to the portfolio owner.
 
 ### Admin Dashboard
 
@@ -33,27 +34,29 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 - Laravel Form Request validation.
 - FormKit frontend validation.
 - Server-side validation for project information and uploaded files.
+- Protection of administrative pages from unauthorized users.
 
 ## Technology Stack
 
-| Technology    | Purpose                                |
-| ------------- | -------------------------------------- |
-| Laravel 13    | Backend framework                      |
-| PHP 8.4       | Server-side programming                |
-| Vue 3         | Frontend framework                     |
-| Inertia.js    | Backend and frontend integration       |
-| Tailwind CSS  | Interface styling                      |
-| FormKit       | Project form components and validation |
-| PostgreSQL 17 | Main application database              |
-| SQLite        | Automated testing database             |
-| Vite          | Frontend build tool                    |
+| Technology | Purpose |
+|---|---|
+| Laravel 13 | Backend framework |
+| PHP 8.4 | Server-side programming |
+| Vue 3 | Frontend framework |
+| Inertia.js | Backend and frontend integration |
+| Tailwind CSS | Interface styling |
+| FormKit | Project form components and validation |
+| PostgreSQL 17 | Main application database |
+| SQLite | Automated testing database |
+| Vite | Frontend build tool |
 
 ## System Requirements
 
-- PHP 8.4 or compatible supported version
-- Composer
-- Node.js and npm
-- PostgreSQL
+- PHP 8.4.1 or newer
+- Composer 2
+- Node.js 22 or newer
+- npm
+- PostgreSQL 17
 - Git
 
 ## Installation and Setup
@@ -110,13 +113,38 @@ PORTFOLIO_OWNER_EMAIL=your-owner-email@example.com
 
 Use your own database credentials and portfolio owner email.
 
-### 5. Run database migrations
+### 5. Configure email for the contact form
+
+The contact form emails visitor messages to the email address saved in the portfolio profile when a working SMTP service is configured.
+
+Configure your email provider's SMTP settings in `.env`.
+
+Example configuration:
+
+```env
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtp
+MAIL_HOST=your-smtp-host
+MAIL_PORT=587
+MAIL_USERNAME=your-smtp-username
+MAIL_PASSWORD=your-smtp-password
+MAIL_FROM_ADDRESS=your-sender-email@example.com
+MAIL_FROM_NAME="${APP_NAME}"
+```
+
+Use the SMTP settings provided by your email service. Keep actual email credentials private.
+
+The default `.env.example` uses the log mailer. Configure a working SMTP service to deliver messages to an actual email inbox.
+
+The current contact form implementation does not store submitted messages in the database or provide a private admin inbox.
+
+### 6. Run database migrations
 
 ```bash
 php artisan migrate
 ```
 
-### 6. Create the portfolio owner account
+### 7. Create the portfolio owner account
 
 Public registration is disabled. Create the designated owner account using Laravel Tinker:
 
@@ -138,19 +166,19 @@ The account email must match `PORTFOLIO_OWNER_EMAIL` in your `.env` file.
 
 Use a strong password and keep the actual credentials private.
 
-### 7. Create the public storage link
+### 8. Create the public storage link
 
 ```bash
 php artisan storage:link
 ```
 
-### 8. Build frontend assets
+### 9. Build frontend assets
 
 ```bash
 npm run build
 ```
 
-### 9. Start the development server
+### 10. Start the development server
 
 ```bash
 php artisan serve
@@ -181,6 +209,24 @@ Tests cover:
 - Profile management
 - Security settings
 
+### Complete CI Checks
+
+Run the complete project verification command:
+
+```bash
+composer ci:check
+```
+
+This command runs:
+
+- JavaScript formatting and lint checks
+- Vue and TypeScript checks
+- Laravel Pint code-style checks
+- PHPStan static analysis
+- Automated PHPUnit tests
+
+The project also uses GitHub Actions to automatically execute CI checks when changes are pushed to the `main` branch or submitted through a pull request.
+
 ## Browser Testing Checklist
 
 The following application behaviors are included in the verification process:
@@ -188,7 +234,7 @@ The following application behaviors are included in the verification process:
 - [ ] Public portfolio loads correctly.
 - [ ] Published projects appear on the homepage.
 - [ ] Draft projects are hidden from public visitors.
-- [ ] Newest projects receive display priority.
+- [ ] Project ordering displays correctly.
 - [ ] Project creation works.
 - [ ] Project editing works.
 - [ ] Project deletion works.
