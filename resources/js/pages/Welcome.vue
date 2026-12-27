@@ -55,6 +55,8 @@ const contactStatus = ref('');
 const isSendingContactMessage = ref(false);
 
 interface ContactFormData {
+    name: string;
+    email: string;
     message: string;
 }
 
@@ -62,9 +64,11 @@ function sendContactMessage(
     formData: ContactFormData,
     node: FormKitNode,
 ): Promise<void> {
+    const name = formData.name.trim();
+    const email = formData.email.trim();
     const message = formData.message.trim();
 
-    if (!message || isSendingContactMessage.value) {
+    if (!name || !email || !message || isSendingContactMessage.value) {
         return Promise.resolve();
     }
 
@@ -74,25 +78,36 @@ function sendContactMessage(
     return new Promise((resolve) => {
         router.post(
             '/contact',
-            { message },
+            {
+                name,
+                email,
+                message,
+            },
             {
                 preserveScroll: true,
 
                 onSuccess: () => {
                     reset('contactForm');
                     contactStatus.value =
-                        'Your message has been sent successfully!';
+                        'Your message has been submitted successfully!';
                 },
 
                 onError: (errors) => {
-                    const errorMessage =
-                        typeof errors.message === 'string'
-                            ? errors.message
-                            : 'Unable to send your message. Please try again.';
+                    const fieldErrors: Record<string, string[]> = {};
 
-                    node.setErrors([], {
-                        message: errorMessage,
-                    });
+                    for (const field of ['name', 'email', 'message'] as const) {
+                        if (typeof errors[field] === 'string') {
+                            fieldErrors[field] = [errors[field]];
+                        }
+                    }
+
+                    if (Object.keys(fieldErrors).length > 0) {
+                        node.setErrors([], fieldErrors);
+                    } else {
+                        node.setErrors([
+                            'Unable to submit your message. Please try again.',
+                        ]);
+                    }
                 },
 
                 onFinish: () => {
@@ -1180,7 +1195,7 @@ function technologyList(technologies: string | null): string[] {
             <!-- 06. CONTACT -->
             <section
                 id="contact"
-                class="relative w-full scroll-mt-24 overflow-hidden bg-gradient-to-br from-violet-700 via-purple-700 to-[#32145e] px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-8"
+                class="relative w-full scroll-mt-4 overflow-hidden bg-gradient-to-br from-violet-700 via-purple-700 to-[#32145e] px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-8"
             >
                 <!-- Decorative Background -->
                 <div
@@ -1322,7 +1337,7 @@ function technologyList(technologies: string | null): string[] {
                         </div>
                     </div>
 
-                    <!-- Message Form using FormKit -->
+                    <!-- Contact Form using FormKit -->
                     <FormKit
                         type="form"
                         id="contactForm"
@@ -1332,6 +1347,47 @@ function technologyList(technologies: string | null): string[] {
                             form: 'min-w-0 rounded-2xl border border-white/15 bg-white/10 p-5 shadow-xl backdrop-blur-sm sm:p-7',
                         }"
                     >
+                        <!-- Visitor Name -->
+                        <FormKit
+                            type="text"
+                            name="name"
+                            label="Your Name"
+                            maxlength="255"
+                            autocomplete="name"
+                            validation="required|length:1,255"
+                            validation-visibility="submit"
+                            placeholder="Enter your full name"
+                            :classes="{
+                                outer: 'mb-5',
+                                label: 'mb-3 block text-sm font-bold text-white',
+                                inner: 'w-full',
+                                input: 'w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-violet-200/60 focus:border-violet-200 focus:ring-2 focus:ring-violet-300/30',
+                                messages: 'mt-2',
+                                message: 'text-xs text-violet-200',
+                            }"
+                        />
+
+                        <!-- Visitor Email Address -->
+                        <FormKit
+                            type="email"
+                            name="email"
+                            label="Email Address"
+                            maxlength="255"
+                            autocomplete="email"
+                            validation="required|email|length:1,255"
+                            validation-visibility="submit"
+                            placeholder="Enter your email address"
+                            :classes="{
+                                outer: 'mb-5',
+                                label: 'mb-3 block text-sm font-bold text-white',
+                                inner: 'w-full',
+                                input: 'w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-violet-200/60 focus:border-violet-200 focus:ring-2 focus:ring-violet-300/30',
+                                messages: 'mt-2',
+                                message: 'text-xs text-violet-200',
+                            }"
+                        />
+
+                        <!-- Visitor Message -->
                         <FormKit
                             type="textarea"
                             name="message"
@@ -1341,7 +1397,7 @@ function technologyList(technologies: string | null): string[] {
                             validation="required|length:1,2000"
                             validation-visibility="submit"
                             placeholder="Write your message here..."
-                            help="Please include your name and email address so I can respond."
+                            help="Please enter your inquiry or message."
                             :classes="{
                                 outer: 'mb-0',
                                 label: 'mb-3 block text-sm font-bold text-white',
@@ -1353,6 +1409,7 @@ function technologyList(technologies: string | null): string[] {
                             }"
                         />
 
+                        <!-- Submit Button -->
                         <button
                             type="submit"
                             :disabled="isSendingContactMessage"
@@ -1380,6 +1437,7 @@ function technologyList(technologies: string | null): string[] {
                             </svg>
                         </button>
 
+                        <!-- Submission Feedback -->
                         <p
                             v-if="contactStatus"
                             role="status"

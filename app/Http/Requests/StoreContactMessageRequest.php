@@ -19,6 +19,8 @@ class StoreContactMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255'],
             'message' => ['required', 'string', 'max:2000'],
         ];
     }
@@ -26,6 +28,13 @@ class StoreContactMessageRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'name.required' => 'Please enter your name.',
+            'name.max' => 'Your name cannot exceed 255 characters.',
+
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'email.max' => 'Your email address cannot exceed 255 characters.',
+
             'message.required' => 'Please enter your message.',
             'message.max' => 'Your message cannot exceed 2,000 characters.',
         ];

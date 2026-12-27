@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\EducationExperienceController;
 use App\Http\Controllers\Admin\PortfolioProfileController;
 use App\Http\Controllers\Admin\ProjectController;
@@ -125,6 +126,17 @@ Route::middleware(['auth', 'portfolio.owner'])->group(function () {
     Route::resource('admin/education', EducationExperienceController::class)
         ->except(['show'])
         ->names('admin.education');
+
+    // Private Contact Message Inbox
+    Route::get('admin/messages', [
+        ContactMessageController::class,
+        'index',
+    ])->name('admin.messages.index');
+
+    Route::patch('admin/messages/{contactMessage}/read', [
+        ContactMessageController::class,
+        'markAsRead',
+    ])->name('admin.messages.read');
 });
 
 require __DIR__.'/settings.php';

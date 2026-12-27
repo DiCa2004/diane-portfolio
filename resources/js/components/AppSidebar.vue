@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { Link, usePage } from '@inertiajs/vue3';
 import {
     BookOpen,
     Code2,
@@ -7,6 +8,7 @@ import {
     FolderKanban,
     GraduationCap,
     LayoutGrid,
+    Mail,
     UserRound,
 } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
@@ -27,12 +29,13 @@ import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 
 const { setOpenMobile } = useSidebar();
+const page = usePage();
 
 function closeMobileSidebar() {
     setOpenMobile(false);
 }
 
-const mainNavItems: NavItem[] = [
+const mainNavItems = computed<NavItem[]>(() => [
     {
         title: 'Dashboard',
         href: dashboard(),
@@ -49,6 +52,12 @@ const mainNavItems: NavItem[] = [
         icon: FolderKanban,
     },
     {
+        title: 'Inbox',
+        href: '/admin/messages',
+        icon: Mail,
+        badge: page.props.unreadMessagesCount,
+    },
+    {
         title: 'Manage Skills',
         href: '/admin/skills',
         icon: Code2,
@@ -58,7 +67,7 @@ const mainNavItems: NavItem[] = [
         href: '/admin/education',
         icon: GraduationCap,
     },
-];
+]);
 
 const footerNavItems: NavItem[] = [
     {

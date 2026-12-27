@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\ContactMessage;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -29,19 +30,29 @@ class HandleInertiaRequests extends Middleware
     /**
      * Define the props that are shared by default.
      *
-     * @see https://inertiajs.com/shared-data
-     *
      * @return array<string, mixed>
      */
     public function share(Request $request): array
     {
+        $ownerEmail = config('portfolio.owner_email');
+        $userEmail = $request->user()?->email;
+
+        $isPortfolioOwner = is_string($ownerEmail)
+            && trim($ownerEmail) !== ''
+            && is_string($userEmail)
+            && strcasecmp(trim($userEmail), trim($ownerEmail)) === 0;
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
             ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            'sidebarOpen' => ! $request->hasCookie('sidebar_state')
+                || $request->cookie('sidebar_state') === 'true',
+            'unreadMessagesCount' => $isPortfolioOwner
+                ? ContactMessage::query()->where('is_read', false)->count()
+                : 0,
         ];
     }
 }

@@ -1,6 +1,6 @@
 # Personal Portfolio with an Admin Dashboard
 
-A web-based personal portfolio with a private administration dashboard for managing portfolio information and projects.
+A web-based personal portfolio with a private administration dashboard for managing portfolio information, projects, and visitor messages.
 
 Developed as the IT 110 Web Systems and Technologies Final Project at Caraga State University.
 
@@ -14,7 +14,9 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 - Showcase published projects.
 - Display uploaded project images and PDF documents.
 - Automatically retrieve published projects from the database.
-- Provide a contact form for visitors to send messages to the portfolio owner.
+- Provide a contact form requiring visitors to enter their name, email address, and message.
+- Validate contact form submissions before sending.
+- Save submitted contact messages in the database.
 
 ### Admin Dashboard
 
@@ -26,6 +28,11 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 - Manage portfolio profile information.
 - Manage skills.
 - Manage education and experience.
+- View visitor messages through a private contact inbox.
+- View sender names, email addresses, messages, and submission dates.
+- Track total and unread messages.
+- Mark received messages as read.
+- Display the unread message count in the admin sidebar.
 
 ### Security and Validation
 
@@ -33,22 +40,23 @@ Developed as the IT 110 Web Systems and Technologies Final Project at Caraga Sta
 - Owner-only access restrictions.
 - Laravel Form Request validation.
 - FormKit frontend validation.
-- Server-side validation for project information and uploaded files.
+- Server-side validation for project information, uploaded files, and contact messages.
 - Protection of administrative pages from unauthorized users.
+- Rate limiting for contact form submissions.
 
 ## Technology Stack
 
-| Technology    | Purpose                                |
-| ------------- | -------------------------------------- |
-| Laravel 13    | Backend framework                      |
-| PHP 8.4       | Server-side programming                |
-| Vue 3         | Frontend framework                     |
-| Inertia.js    | Backend and frontend integration       |
-| Tailwind CSS  | Interface styling                      |
-| FormKit       | Project form components and validation |
-| PostgreSQL 17 | Main application database              |
-| SQLite        | Automated testing database             |
-| Vite          | Frontend build tool                    |
+| Technology    | Purpose                                 |
+| ------------- | --------------------------------------- |
+| Laravel 13    | Backend framework                       |
+| PHP 8.4       | Server-side programming                 |
+| Vue 3         | Frontend framework                      |
+| Inertia.js    | Backend and frontend integration        |
+| Tailwind CSS  | Interface styling                       |
+| FormKit       | Form components and frontend validation |
+| PostgreSQL 17 | Main application database               |
+| SQLite        | Automated testing database              |
+| Vite          | Frontend build tool                     |
 
 ## System Requirements
 
@@ -113,9 +121,11 @@ PORTFOLIO_OWNER_EMAIL=your-owner-email@example.com
 
 Use your own database credentials and portfolio owner email.
 
-### 5. Configure email for the contact form
+### 5. Configure email for contact notifications (Optional)
 
-The contact form emails visitor messages to the email address saved in the portfolio profile when a working SMTP service is configured.
+Submitted contact messages are saved in the database and can be viewed through the private admin inbox.
+
+The application can also send an email notification to the email address saved in the portfolio profile when a working SMTP service is configured.
 
 Configure your email provider's SMTP settings in `.env`.
 
@@ -134,9 +144,9 @@ MAIL_FROM_NAME="${APP_NAME}"
 
 Use the SMTP settings provided by your email service. Keep actual email credentials private.
 
-The default `.env.example` uses the log mailer. Configure a working SMTP service to deliver messages to an actual email inbox.
+The default `.env.example` uses the log mailer. Configure a working SMTP service to deliver notifications to an actual email inbox.
 
-The current contact form implementation does not store submitted messages in the database or provide a private admin inbox.
+**Important:** Email delivery is optional. Contact messages are stored in the database independently of email delivery, so submissions remain available in the private admin inbox even when SMTP is not configured or email delivery fails.
 
 ### 6. Run database migrations
 
@@ -229,7 +239,7 @@ The project also uses GitHub Actions to automatically execute CI checks when cha
 
 ## Browser Testing Checklist
 
-The following application behaviors are included in the verification process:
+The following application behaviors can be checked during browser testing:
 
 - [ ] Public portfolio loads correctly.
 - [ ] Published projects appear on the homepage.
@@ -245,6 +255,15 @@ The following application behaviors are included in the verification process:
 - [ ] The portfolio owner can access the dashboard.
 - [ ] Non-owner accounts are denied access.
 - [ ] Dashboard statistics match database records.
+- [ ] Contact form requires a visitor's name, email address, and message.
+- [ ] Invalid contact form submissions trigger validation errors.
+- [ ] Valid contact form submissions are saved in the database.
+- [ ] Submitted messages appear in the private admin inbox.
+- [ ] The inbox displays the correct total and unread message counts.
+- [ ] Messages can be marked as read.
+- [ ] The unread count updates after a message is marked as read.
+- [ ] Guests cannot access the private contact inbox.
+- [ ] Non-owner accounts cannot access the private contact inbox.
 - [ ] Public portfolio and admin pages work on desktop and mobile devices.
 
 ## Screenshots
@@ -301,5 +320,6 @@ All screenshots are stored in the `screenshots/` directory.
 
 - Never commit `.env` or actual database credentials.
 - Use a strong password for the portfolio owner account.
-- Only the designated portfolio owner can access project management.
+- Only the designated portfolio owner can access project management and the private contact inbox.
+- Contact form submissions are validated and rate-limited.
 - Uploaded files are stored using Laravel's public storage disk.

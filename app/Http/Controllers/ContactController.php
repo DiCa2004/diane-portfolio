@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreContactMessageRequest;
+use App\Models\ContactMessage;
 use App\Models\PortfolioProfile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
@@ -14,30 +15,40 @@ class ContactController extends Controller
     {
         $validated = $request->validated();
 
+        $contactMessage = ContactMessage::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'message' => $validated['message'],
+        ]);
+
         $recipient = PortfolioProfile::query()
             ->whereNotNull('email')
             ->where('email', '!=', '')
             ->value('email');
 
-        if (! $recipient) {
-            return back()->withErrors([
-                'message' => 'The contact email address is not configured.',
-            ]);
+        if ($recipient) {
+            try {
+                Mail::raw(
+                    "Name: {$contactMessage->name}\n".
+                    "Email: {$contactMessage->email}\n\n".
+                    "Message:\n{$contactMessage->message}",
+                    function ($mail) use ($recipient, $contactMessage) {
+                        $mail->to($recipient)
+                            ->replyTo(
+                                $contactMessage->email,
+                                $contactMessage->name
+                            )
+                            ->subject('New Message from Your Portfolio');
+                    }
+                );
+            } catch (Throwable $exception) {
+                report($exception);
+            }
         }
 
-        try {
-            Mail::raw($validated['message'], function ($mail) use ($recipient) {
-                $mail->to($recipient)
-                    ->subject('New Message from Your Portfolio');
-            });
-        } catch (Throwable $exception) {
-            report($exception);
-
-            return back()->withErrors([
-                'message' => 'Unable to send your message right now. Please try again later.',
-            ]);
-        }
-
-        return back()->with('success', 'Your message has been sent successfully!');
+        return back()->with(
+            'success',
+            'Your message has been submitted successfully!'
+        );
     }
 }
