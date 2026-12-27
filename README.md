@@ -218,6 +218,10 @@ Tests cover:
 - Project updating and deletion
 - Profile management
 - Security settings
+- Contact message submission
+- Contact message validation
+- Private inbox access restrictions
+- Marking contact messages as read
 
 ### Complete CI Checks
 
@@ -239,32 +243,42 @@ The project also uses GitHub Actions to automatically execute CI checks when cha
 
 ## Browser Testing Checklist
 
-The following application behaviors can be checked during browser testing:
+The following application behaviors were included in browser testing:
 
-- [ ] Public portfolio loads correctly.
-- [ ] Published projects appear on the homepage.
-- [ ] Draft projects are hidden from public visitors.
-- [ ] Project ordering displays correctly.
-- [ ] Project creation works.
-- [ ] Project editing works.
-- [ ] Project deletion works.
-- [ ] Missing required fields trigger validation errors.
-- [ ] Uploaded images are accessible.
-- [ ] Uploaded PDF documents are accessible.
-- [ ] Guests are redirected to login when accessing administration pages.
-- [ ] The portfolio owner can access the dashboard.
-- [ ] Non-owner accounts are denied access.
-- [ ] Dashboard statistics match database records.
-- [ ] Contact form requires a visitor's name, email address, and message.
-- [ ] Invalid contact form submissions trigger validation errors.
-- [ ] Valid contact form submissions are saved in the database.
-- [ ] Submitted messages appear in the private admin inbox.
-- [ ] The inbox displays the correct total and unread message counts.
-- [ ] Messages can be marked as read.
-- [ ] The unread count updates after a message is marked as read.
-- [ ] Guests cannot access the private contact inbox.
-- [ ] Non-owner accounts cannot access the private contact inbox.
-- [ ] Public portfolio and admin pages work on desktop and mobile devices.
+- Public portfolio loads correctly.
+- Published projects appear on the homepage.
+- Draft projects are hidden from public visitors.
+- Project ordering displays correctly.
+- Project creation works.
+- Project editing works.
+- Project deletion works.
+- Missing required fields trigger validation errors.
+- Uploaded images are accessible.
+- Uploaded PDF documents are accessible.
+- Guests are redirected to login when accessing administration pages.
+- The portfolio owner can access the dashboard.
+- Non-owner accounts are denied access.
+- Dashboard statistics match database records.
+- Contact form requires a visitor's name, email address, and message.
+- Invalid contact form submissions trigger validation errors.
+- Valid contact form submissions are saved in the database.
+- Submitted messages appear in the private admin inbox.
+- The inbox displays the correct total and unread message counts.
+- Messages can be marked as read.
+- The unread count updates after a message is marked as read.
+- Guests cannot access the private contact inbox.
+- Non-owner accounts cannot access the private contact inbox.
+- Public portfolio and admin pages work on desktop and mobile devices.
+
+### Browser Testing Summary
+
+Manual browser testing was performed to verify the main features and functionality of the application.
+
+The public portfolio was checked on desktop and mobile screen sizes. Project creation, editing, and deletion were tested through the admin dashboard, and changes were verified on the public portfolio after refreshing the page.
+
+Form validation was tested to ensure that incomplete or invalid submissions display appropriate error messages. Access restrictions were also verified by confirming that guests are redirected to the login page and authenticated non-owner accounts receive a 403 Forbidden response when accessing protected administration pages.
+
+The contact form and private inbox were tested successfully. Submitted messages were saved in PostgreSQL, displayed in the portfolio owner's inbox, and successfully marked as read. The unread message counter updated accordingly.
 
 ## Screenshots
 
